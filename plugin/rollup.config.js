@@ -1,50 +1,47 @@
+import { readFileSync, rmSync } from 'node:fs'
 import esbuild from 'rollup-plugin-esbuild'
 import dts from 'rollup-plugin-dts'
-import resolve from '@rollup/plugin-node-resolve'
-import commonjs from '@rollup/plugin-commonjs'
-import json from '@rollup/plugin-json'
-import alias from '@rollup/plugin-alias'
-import pkg from './package.json' assert { type: 'json'}
 
-const entry = [
-  'src/index.ts',
-]
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 
 const external = [
   ...Object.keys(pkg.dependencies || []),
   ...Object.keys(pkg.peerDependencies || []),
-  'worker_threads',
-  'esbuild',
+  /^node:/,
 ]
+
+/** Removes the output directory before the first build. */
+const clean = (dir) => {
+  let cleaned = false
+  return {
+    name: 'clean',
+    buildStart() {
+      if (cleaned) {
+        return
+      }
+      cleaned = true
+      rmSync(dir, { recursive: true, force: true })
+    },
+  }
+}
 
 export default [
   {
-    input: entry,
+    input: 'src/index.ts',
     output: {
       dir: 'dist',
       format: 'esm',
     },
     external,
     plugins: [
-      alias({
-        entries: [
-          { find: /^node:(.+)$/, replacement: '$1' },
-        ],
-      }),
-      resolve({
-        preferBuiltins: true,
-      }),
-      json(),
-      commonjs(),
+      clean('dist'),
       esbuild({
-        target: 'node14',
+        target: 'node20',
       }),
     ],
   },
   {
-    input: [
-      'src/index.ts',
-    ],
+    input: 'src/index.ts',
     output: {
       file: 'dist/index.d.ts',
       format: 'esm',

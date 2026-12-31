@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.json",
-  "include": ["./**/*.ts", "vite.config.mjs", "vite-download.config.mjs"],
-  "exclude": ["./dist"]
+  "include": ["./**/*.ts"],
+  "exclude": ["./build"]
 }

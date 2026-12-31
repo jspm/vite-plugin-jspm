@@ -1,9 +1,9 @@
 {
   "name": "vite-plugin-jspm",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
-    "build": "rimraf dist && rollup -c",
+    "build": "rollup -c",
     "dev": "rollup -c --watch src",
     "typecheck": "tsc --noEmit"
   },
@@ -18,29 +18,31 @@
   },
   "files": [
     "dist",
-    "bin",
+    "Readme.md",
     "*.d.ts"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aslemammad/vite-plugin-jspm.git"
+    "url": "git+https://github.com/jspm/vite-plugin-jspm.git",
+    "directory": "plugin"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/aslemammad/vite-plugin-jspm/issues"
+    "url": "https://github.com/jspm/vite-plugin-jspm/issues"
   },
-  "homepage": "https://github.com/aslemammad/vite-plugin-jspm#readme",
+  "homepage": "https://github.com/jspm/vite-plugin-jspm#readme",
   "devDependencies": {
-    "@vue/compiler-core": "^3.2.31",
-    "@vue/compiler-dom": "^3.2.31"
+    "vite": "^8.4.6"
   },
   "dependencies": {
-    "@jspm/generator": "^2.10.0"
+    "@jspm/generator": "^2.19.1",
+    "node-html-parser": "^9.1.0",
+    "sanitize-filename": "^1.6.5"
   },
   "peerDependencies": {
-    "vite": "*"
+    "vite": "^7.0.0 || ^8.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

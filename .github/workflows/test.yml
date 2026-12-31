@@ -13,26 +13,25 @@ jobs:
   build:
     runs-on: ${{ matrix.os }}
 
-    timeout-minutes: 6
+    timeout-minutes: 10
 
     strategy:
       matrix:
-        node-version: [22.x]
-        os: [ubuntu-latest] # mac
+        node-version: [22.x, 24.x]
+        os: [ubuntu-latest]
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
+        # The pnpm version is read from the `packageManager` field of package.json
 
-      - name: Set node version to ${{ matrix.node_version }}
-        uses: actions/setup-node@v3
+      - name: Set node version to ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node_version }}
+          node-version: ${{ matrix.node-version }}
           cache: "pnpm"
 
       - name: Install
@@ -42,6 +41,4 @@ jobs:
         run: pnpm run build
 
       - name: Test
-        run: |
-          cd test/basic
-          pnpm run test:ci
+        run: pnpm run test

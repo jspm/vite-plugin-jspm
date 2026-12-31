@@ -1,9 +1,5 @@
 {
   "extends": "../tsconfig.json",
   "include": ["./src/**/*.ts"],
-  "exclude": ["./dist"],
-  "compilerOptions" : {
-    "paths": {
-    }
-  }
+  "exclude": ["./dist"]
 }
