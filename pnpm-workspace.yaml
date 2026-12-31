@@ -1,3 +1,9 @@
 packages:
   - ./*
   - test/*
+
+# Build scripts are blocked by default in pnpm; these two need them
+# (esbuild installs its native binary, puppeteer downloads Chromium).
+allowBuilds:
+  esbuild: true
+  puppeteer: true
